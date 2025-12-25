@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Decentralized File Transfer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <h2>Decentralized File Transfer</h2>
+
+  <button onclick="connectWallet()">Connect Wallet</button>
+  <p id="walletAddress">Not connected</p>
+
+  <input type="file" id="fileInput">
+  <input type="text" id="receiverAddress" placeholder="Receiver wallet address">
+
+  <button onclick="uploadAndSend()">Upload & Send File</button>
+
+  <hr>
+
+  <button onclick="getReceivedFiles()">View My Received Files</button>
+  <ul id="fileList"></ul>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/web3@1.8.2/dist/web3.min.js"></script>
+<script src="abi.js"></script>
+<script src="script.js"></script>
+
+</body>
+</html>

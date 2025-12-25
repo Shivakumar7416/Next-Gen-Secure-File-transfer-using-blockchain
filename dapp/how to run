@@ -1,0 +1,112 @@
+✅ 1️⃣ START GANACHE (MOST IMPORTANT)
+Option A: Ganache GUI
+
+Open Ganache
+
+Click Quickstart Ethereum
+
+Confirm:
+
+RPC Server: http://127.0.0.1:7545
+
+Chain ID: 1337
+
+⚠️ IMPORTANT
+Each time Ganache restarts:
+
+New accounts are created
+
+Old contract address is INVALID
+
+✅ 2️⃣ DEPLOY CONTRACT AGAIN (REQUIRED EVERY TIME)
+
+Open terminal:
+
+cd D:\my\FILE_TRANSFER\filetransfer-hardhat2
+npx hardhat run scripts/deploy.js --network localhost
+
+
+You will get a NEW contract address, for example:
+
+FileTransfer deployed to: 0xABCDEF....
+
+
+📋 COPY THIS ADDRESS
+
+✅ 3️⃣ UPDATE FRONTEND CONTRACT ADDRESS
+
+Open:
+
+FILE_TRANSFER_FRONTEND/abi.js
+
+
+Replace:
+
+const contractAddress = "OLD_ADDRESS";
+
+
+With:
+
+const contractAddress = "NEW_ADDRESS_FROM_DEPLOY";
+
+
+Save file.
+
+✅ 4️⃣ IMPORT GANACHE ACCOUNT INTO METAMASK
+Why?
+
+Ganache generates new accounts every restart.
+
+Steps:
+
+Open Ganache
+
+Copy private key of Account 1
+
+MetaMask → Import account → Paste private key
+
+Switch MetaMask network to Ganache
+
+You should see ~100 ETH
+
+✅ 5️⃣ RUN FRONTEND
+Option A: Live Server (Recommended)
+
+Right-click index.html
+
+Open with Live Server
+
+Option B: Double-click
+
+Just open index.html in browser
+
+✅ 6️⃣ USE THE APP
+
+Click Connect Wallet
+
+Upload file
+
+Enter receiver address
+
+Click Upload & Send
+
+Confirm MetaMask transaction
+
+Switch receiver account → View files
+
+🧠 ONE-LINE MEMORY TRICK
+
+Ganache → Deploy → Update Address → Import Account → Run Frontend
+
+Remember this order. That’s it.
+
+
+
+
+
+console paste if error
+
+await ethereum.request({
+  method: "wallet_switchEthereumChain",
+  params: [{ chainId: "0x539" }] // 1337
+});
